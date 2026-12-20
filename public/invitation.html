@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b3155"><meta name="robots" content="noindex,nofollow"><meta name="apple-itunes-app" content="app-id=6846233511"><title>SlopeBuddy invitation</title><link rel="stylesheet" href="/styles.css"></head>
+<body><main class="page"><h1>SlopeBuddy invitation</h1><p id="message">You were invited to be Buddies in SlopeBuddy.</p><div class="actions"><a class="button" id="open" hidden>Join in SlopeBuddy</a><a class="button secondary" href="https://apps.apple.com/app/id6846233511">Download from the App Store</a></div><p id="instructions">If SlopeBuddy is installed, open the invitation in the app. Otherwise, download SlopeBuddy and then reopen the original invitation.</p></main>
+<script>
+const fragment=location.hash.slice(1), separator=fragment.indexOf('~'), code=separator<0?fragment:fragment.slice(0,separator);
+const uuid='[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}';
+if(new RegExp('^'+uuid+'\\.'+uuid+'$','i').test(code)){
+  const open=document.querySelector('#open');
+  const direct=location.pathname.replace(/\/$/,'')==='/join/qr';
+  open.href='slopebuddy://invite?code='+encodeURIComponent(code)+(direct?'':'&confirm=1');
+  open.hidden=false;
+  if(separator>=0){try{const name=decodeURIComponent(fragment.slice(separator+1)).trim().slice(0,40);if(name)document.querySelector('#message').textContent=name+' invited you to be Buddies in SlopeBuddy.'}catch{}}
+}else{
+  document.querySelector('#message').textContent='This invitation link is missing or invalid. Ask your buddy to send a new invitation.';
+}
+</script></body></html>

@@ -31,3 +31,33 @@
   from = "/terms.html"
   to = "/terms/"
   status = 301
+
+[[headers]]
+  for = "/.well-known/apple-app-site-association"
+  [headers.values]
+    Content-Type = "application/json"
+    Cache-Control = "public, max-age=300"
+
+[[headers]]
+  for = "/join*"
+  [headers.values]
+    Cache-Control = "no-store"
+    Referrer-Policy = "no-referrer"
+
+[[redirects]]
+  from = "/join"
+  to = "/invitation.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/join/qr"
+  to = "/invitation.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/app"
+  to = "https://apps.apple.com/app/id6846233511"
+  status = 302
+  force = true

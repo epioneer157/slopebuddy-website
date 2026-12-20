@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#073454">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="apple-touch-icon" href="/assets/icon.png">
+  <title>Interactive Sugar Mountain ski runs · SlopeBuddy</title>
+  <link rel="stylesheet" href="panorama.css?v=14">
+  <script defer src="three-0.128.0.min.js"></script>
+  <script defer src="software-panorama.js?v=12"></script>
+  
+  <script defer src="session-track.js?v=13"></script>
+  <script defer src="lift-labels.js?v=1"></script>
+  <script defer src="lift-catalog.js?v=1"></script>
+  <script defer src="lift-geometry.js?v=1"></script>
+  <script defer src="panorama.js?v=16"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="wordmark" href="../" aria-label="SlopeBuddy prototype">Slope<span>Buddy</span></a>
+      <h1>Sugar Mountain</h1>
+    </header>
+    <section class="map-panel" aria-label="Interactive Sugar Mountain map">
+      <div class="map" id="map" tabindex="0" aria-label="Sugar Mountain slopes" aria-describedby="instructions">
+        <div class="labels" id="labels" aria-hidden="true"></div>
+        <div class="map-actions">
+          <button id="reset" type="button" aria-label="Reset map view">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 11a8 8 0 1 1 2.4 6M4 5v6h6"/>
+            </svg>
+          </button><button id="zoom-in" type="button" aria-label="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+        </div>
+        <button id="expand-map" class="map-expand" type="button" aria-label="Expand map" aria-expanded="false" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/>
+          </svg>
+        </button>
+        <button id="map-buddies" class="map-buddies" type="button" aria-label="Buddies" disabled>
+          <svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true">
+            <circle cx="20" cy="12" r="6.4"/>
+            <circle cx="6.4" cy="14.5" r="4.4"/>
+            <circle cx="33.6" cy="14.5" r="4.4"/>
+            <path d="M20 21.5a10 10 0 0 0-10 10v1.2c0 .9.7 1.6 1.6 1.6h16.8c.9 0 1.6-.7 1.6-1.6v-1.2a10 10 0 0 0-10-10Z"/>
+            <path d="M8 22.5A8 8 0 0 0 0 30.5v2.2c0 .9.7 1.6 1.6 1.6h5.5a4.6 4.6 0 0 1-.3-1.6v-1.2c0-3.4 1.3-6.5 3.5-8.8-.7-.1-1.5-.2-2.3-.2Zm24 0c-.8 0-1.6.1-2.3.2a12.8 12.8 0 0 1 3.5 8.8v1.2c0 .6-.1 1.1-.3 1.6h5.5c.9 0 1.6-.7 1.6-1.6v-2.2a8 8 0 0 0-8-8Z"/>
+          </svg>
+        </button>
+        <div class="loading" id="loading" role="status">Loading terrain…</div>
+      </div>
+      <div class="key" aria-label="Map key">
+        <span><i class="green"></i> Easy</span>
+        <span><i class="blue"></i> Intermediate</span>
+        <span><i class="black"></i> Advanced</span>
+        
+        <span><i class="track"></i> Sample ski runs</span>
+        <span id="lift-key" hidden><i class="lift-key"></i> Lift lines</span>
+        <span class="buddy-key" id="buddy-key" hidden><i></i> Demo buddies</span>
+      </div>
+      <div class="controls">
+        <p id="instructions">Drag to spin and tilt the map. Pinch to zoom.</p>
+        <div class="track-actions">
+          <button id="sample-view" type="button" hidden>Show sample runs</button>
+          <button id="slope-names" type="button">Slope &amp; Lift Names</button>
+        </div>
+      </div>
+    </section>
+    <dialog id="slope-list" aria-labelledby="slope-list-title">
+      <h2 id="slope-list-title">Sugar Mountain Slopes &amp; Lifts</h2>
+      <p>Choose slope names and individual lifts to display on the map.</p>
+      <h3 id="slope-choices-title">Slopes</h3>
+      <ul id="slope-choices" aria-labelledby="slope-choices-title"></ul>
+      <section id="lift-choices-section">
+        <h3 id="lift-choices-title">Lifts</h3>
+        <ul id="lift-choices" aria-labelledby="lift-choices-title"></ul>
+      </section>
+      <form method="dialog"><button>Done</button></form>
+    </dialog>
+    <p class="credits"><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> ·
+      <a href="https://www.usgs.gov/3d-elevation-program">USGS 3DEP elevation</a></p>
+  </main>
+</body>
+</html>

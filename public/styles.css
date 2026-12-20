@@ -27,3 +27,9 @@
 .screenshot-grid figcaption{font-size:.95rem;font-weight:700;margin-top:12px}
 @media(max-width:900px){.hero-grid{gap:22px;padding-block:24px}.hero-image{height:260px}.hero-copy h1{font-size:clamp(2rem,4vw,3rem)}}
 @media(max-width:680px){.hero-grid{padding-block:22px;gap:16px}.hero-copy h1{font-size:clamp(2rem,8vw,2.7rem);margin-bottom:10px}.hero-copy p{font-size:1rem;margin-bottom:12px}.hero-image{height:clamp(150px,24vh,210px);width:100%}.screenshots{padding-block:30px}.screenshot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+
+/* Artwork framing and phone gallery */
+.hero-image{display:block;height:auto;width:100%;aspect-ratio:1.68;min-height:0;max-height:330px;align-self:center}
+.hero-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 85%}
+.screenshots{border-bottom:1px solid var(--line);text-align:center}.screenshots .section-heading{margin:auto}.screenshot-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:850px;margin:24px auto 0}.screenshot-grid img{max-width:230px;display:block}.screenshot-grid a:focus-visible{outline:3px solid var(--blue);outline-offset:5px}.screenshot-grid a:hover img{box-shadow:0 12px 24px #0b315535}.demo-section{padding-block:52px}.resort-demo-frame{display:block;width:100%;height:clamp(440px,65vw,620px);border:1px solid var(--line);border-radius:20px;background:#d9effc;overflow:hidden;margin-top:24px;box-shadow:0 12px 30px #0b315518}.demo-note{font-size:.88rem;margin:12px 0 0;max-width:850px}
+@media(max-width:680px){.hero-image{height:auto;max-height:none;aspect-ratio:1.68}.screenshot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.screenshot-grid img{max-width:210px}.resort-demo-frame{height:480px;border-radius:14px}.demo-section{padding-block:40px}}

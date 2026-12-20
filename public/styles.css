@@ -33,3 +33,8 @@
 .hero-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 85%}
 .screenshots{border-bottom:1px solid var(--line);text-align:center}.screenshots .section-heading{margin:auto}.screenshot-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:850px;margin:24px auto 0}.screenshot-grid img{max-width:230px;display:block}.screenshot-grid a:focus-visible{outline:3px solid var(--blue);outline-offset:5px}.screenshot-grid a:hover img{box-shadow:0 12px 24px #0b315535}.demo-section{padding-block:52px}.resort-demo-frame{display:block;width:100%;height:clamp(440px,65vw,620px);border:1px solid var(--line);border-radius:20px;background:#d9effc;overflow:hidden;margin-top:24px;box-shadow:0 12px 30px #0b315518}.demo-note{font-size:.88rem;margin:12px 0 0;max-width:850px}
 @media(max-width:680px){.hero-image{height:auto;max-height:none;aspect-ratio:1.68}.screenshot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.screenshot-grid img{max-width:210px}.resort-demo-frame{height:480px;border-radius:14px}.demo-section{padding-block:40px}}
+
+/* Five native iPhone screenshots: centered rows at every viewport. */
+.screenshot-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;max-width:1100px}.screenshot-grid figure{flex:0 1 calc((100% - 72px)/5);max-width:230px}.screenshot-grid figcaption span{display:block;font-size:.85rem;font-weight:400;color:var(--muted);line-height:1.4;margin-top:5px}
+@media(max-width:900px){.screenshot-grid figure{flex-basis:calc((100% - 36px)/3)}}
+@media(max-width:680px){.screenshot-grid{gap:20px 12px}.screenshot-grid figure{flex-basis:calc((100% - 12px)/2)}}

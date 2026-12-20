@@ -1,5 +1,7 @@
 # SlopeBuddy website
 
-Public marketing, support, terms and privacy pages. Netlify builds static files with `node build.mjs` and serves `dist`. The current app invitation domain is intentionally independent of this site.
+Public marketing, support, terms, privacy and moderated feature requests. Netlify builds using `npm ci && npm run build` and serves `dist`. The current app invitation domain is intentionally independent of this site.
 
-Before App Store release: enable Netlify Forms and route notifications to the publisher's monitored support inbox; verify the privacy policy against production behavior and App Store privacy answers; confirm in-app account deletion and accessible privacy policy link; then replace the pre-release CTA with the confirmed App Store listing URL. No Apple submission is performed by this repository.
+Feedback uses Netlify Identity with email confirmation and Netlify Blobs. Enable Identity, open registration and require email verification. Set SLOPEBUDDY_REVIEWER_EMAIL in production Functions environment; sign in with the verified reviewer account and visit /?review=1. Pending requests are private. Netlify Forms handles support submissions and sends notification emails through the site configuration.
+
+Run `npm test` for board and static-site checks. Before App Store release, verify the privacy policy against production behavior and App Store privacy answers, confirm in-app account deletion and accessible privacy policy link, then replace the pre-release CTA with the confirmed App Store listing URL. No Apple submission is performed by this repository.

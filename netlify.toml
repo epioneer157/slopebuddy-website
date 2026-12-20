@@ -61,3 +61,13 @@
   to = "https://apps.apple.com/app/id6846233511"
   status = 302
   force = true
+
+[[redirects]]
+  from = "/assets/native-welcome.webp"
+  to = "/assets/start-session-demo.webp"
+  status = 302
+
+[[redirects]]
+  from = "/assets/native-group.webp"
+  to = "/assets/solo-group-demo.webp"
+  status = 302
